@@ -1,22 +1,51 @@
 document.addEventListener("DOMContentLoaded", () => {
   /* DRX Cleaning Company — Safe front-end interactions + backend quote form */
 
-  // Lazy load reCAPTCHA only when user interacts with the form
-  let recaptchaLoaded = false;
+  // Load reCAPTCHA lazily; wait for the widget before attempting a request.
+  let captchaLoadPromise;
+  let captchaReadyResolve;
+  let captchaReadyReject;
+  const waitMs = (ms) => new Promise((_, reject) => {
+    setTimeout(() => reject(new Error("Verification timed out")), ms);
+  });
 
   function loadRecaptcha() {
-    if (recaptchaLoaded) return;
-
-    recaptchaLoaded = true;
-
-    const script = document.createElement("script");
-    script.src =
-      "https://www.google.com/recaptcha/api.js?onload=onRecaptchaApiLoad&render=explicit";
-    script.async = true;
-    script.defer = true;
-
-    document.body.appendChild(script);
+    if (window.grecaptcha && window.RECAPTCHA_WIDGET_ID !== undefined) return Promise.resolve();
+    if (!captchaLoadPromise) {
+      captchaLoadPromise = new Promise((resolve, reject) => {
+        captchaReadyResolve = resolve;
+        captchaReadyReject = reject;
+        let script = document.getElementById("drx-recaptcha-script");
+        if (script) script.remove();
+        script = document.createElement("script");
+        script.id = "drx-recaptcha-script";
+        script.src = "https://www.google.com/recaptcha/api.js?onload=onRecaptchaApiLoad&render=explicit";
+        script.async = true;
+        script.onerror = () => reject(new Error("Could not load verification"));
+        document.body.appendChild(script);
+      });
+      captchaLoadPromise = Promise.race([captchaLoadPromise, waitMs(15000)]).catch((err) => {
+        captchaLoadPromise = undefined;
+        throw err;
+      });
+    }
+    return captchaLoadPromise;
   }
+
+  function track(name, params = {}) {
+    // Never send names, phone numbers, emails, messages or consent records.
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  }
+  document.addEventListener("click", (event) => {
+    const a = event.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const method = href.startsWith("tel:") ? "phone" :
+      href.startsWith("sms:") ? "sms" :
+      href.startsWith("mailto:") ? "email" :
+      /^https:\/\/(?:wa\.me|api\.whatsapp\.com)(?:\/|$)/i.test(href) ? "whatsapp" : "";
+    if (method) track("contact_click", {contact_method: method});
+  });
 
   (() => {
     const prefersReducedMotion = window.matchMedia(
@@ -59,117 +88,79 @@ document.addEventListener("DOMContentLoaded", () => {
     const quoteForm = document.getElementById("quoteForm");
 
     if (quoteForm) {
-      quoteForm.addEventListener("focusin", loadRecaptcha, {
-        once: true,
-      });
+      quoteForm.addEventListener("focusin", () => loadRecaptcha().catch(() => {}), {once: true});
 
       quoteForm.addEventListener("submit", async function (event) {
         event.preventDefault();
-
-        loadRecaptcha();
-
         const btn = document.getElementById("submitBtn");
-        if (!btn) return;
-
+        const status = document.getElementById("quoteStatus");
+        if (!btn || btn.disabled) return;
         if (!quoteForm.checkValidity()) {
           quoteForm.reportValidity();
           return;
         }
-
         const originalHtml = btn.innerHTML;
-
         btn.disabled = true;
         btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i> Sending...';
-
+        if (status) status.textContent = "Verifying and sending your request…";
+        let sent = false;
         try {
-          // ── SMS Consent validation ──
-          const SMS_CONSENT_TEXT =
-            "I agree to receive appointment reminders and service-related SMS " +
-            "messages from DRX Cleaning Company. Message frequency varies. " +
-            "Message and data rates may apply. Reply STOP to opt out and HELP for help.";
-
+          await loadRecaptcha();
           const smsCheck = document.getElementById("smsConsentCheck");
-          const smsError = document.getElementById("smsConsentError");
+          grecaptcha.reset(window.RECAPTCHA_WIDGET_ID);
+          const verification = new Promise((resolve, reject) => {
+            window.__recaptchaResolve = resolve;
+            window.__recaptchaReject = reject;
+            try { grecaptcha.execute(window.RECAPTCHA_WIDGET_ID); } catch (err) { reject(err); }
+          });
+          const recaptchaToken = await Promise.race([verification, waitMs(90000)]);
+          if (!recaptchaToken) throw new Error("Verification unavailable");
 
-          if (smsCheck && !smsCheck.checked) {
-            if (smsError) smsError.classList.add("visible");
-            smsCheck.scrollIntoView({ behavior: "smooth", block: "center" });
-            smsCheck.focus();
-            btn.disabled = false;
-            btn.innerHTML = originalHtml;
-            return;
-          }
-          if (smsError) smsError.classList.remove("visible");
-
-          let recaptchaToken = "";
-
-          if (
-            window.grecaptcha &&
-            typeof grecaptcha.execute === "function" &&
-            window.RECAPTCHA_WIDGET_ID !== undefined
-          ) {
-            grecaptcha.reset(window.RECAPTCHA_WIDGET_ID);
-
-            recaptchaToken = await new Promise((resolve, reject) => {
-              try {
-                window.__recaptchaResolve = resolve;
-                window.__recaptchaReject = reject;
-                grecaptcha.execute(window.RECAPTCHA_WIDGET_ID);
-              } catch (err) {
-                reject(err);
-              }
-            });
-          }
-
-          const formData = new FormData(quoteForm);
-          const payload = Object.fromEntries(formData.entries());
-
-          payload.page             = window.location.href;
-          payload.recaptchaToken   = recaptchaToken;
-
-          // ── SMS Consent fields (sent with every lead) ──
-          payload.smsConsent          = smsCheck ? smsCheck.checked : false;
-          payload.smsConsentMethod    = "web_form";
-          payload.smsConsentSource    = "website";
+          const payload = Object.fromEntries(new FormData(quoteForm).entries());
+          payload.page = window.location.origin + window.location.pathname;
+          payload.recaptchaToken = recaptchaToken;
+          payload.smsConsent = Boolean(smsCheck && smsCheck.checked);
+          payload.smsConsentMethod = "web_form";
+          payload.smsConsentSource = "website";
           payload.smsConsentTimestamp = new Date().toISOString();
-          payload.consentTextVersion  = SMS_CONSENT_TEXT;
-
-          const response = await fetch(
-            "https://drx-cleaning-backend.vercel.app/api/quote",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(payload),
-            }
-          );
-
+          payload.consentTextVersion = "drx-sms-consent-2026-12-24";
+          const response = await fetch("https://drx-cleaning-backend.vercel.app/api/quote", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(20000)
+          });
           const result = await response.json().catch(() => ({}));
-
-          console.log("Quote API response:", result);
-
-          if (!response.ok) {
-            throw new Error(result.error || "Quote request failed");
-          }
-
+          if (!response.ok || result.success !== true) throw new Error("Quote request failed");
+          sent = true;
           btn.classList.add("sent");
-          btn.innerHTML =
-            '<i class="bi bi-check-circle-fill me-2"></i> Sent! We\'ll contact you shortly.';
+          btn.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i> Request sent!';
           btn.style.background = "linear-gradient(135deg,#1a7a45,#22a05a)";
-
+          if (status) status.textContent = "Thank you! Your quote request was sent. We will follow up during business hours.";
           quoteForm.reset();
-
-          if (window.grecaptcha && window.RECAPTCHA_WIDGET_ID !== undefined) {
-            grecaptcha.reset(window.RECAPTCHA_WIDGET_ID);
-          }
+          // Count only confirmed form submissions, not the mere click on Submit.
+          track("generate_lead", {lead_source: "website_quote"});
         } catch (error) {
-          console.error("Quote form error:", error);
-
-          btn.disabled = false;
+          if (status) status.textContent = "We couldn't confirm your request. Please call (321) 315-8595 or try again.";
+          btn.classList.remove("sent");
           btn.innerHTML = originalHtml;
-
-          alert("Something went wrong. Please call or text (321) 315-8595.");
+          btn.disabled = false;
+        } finally {
+          window.__recaptchaResolve = null;
+          window.__recaptchaReject = null;
+          if (window.grecaptcha && window.RECAPTCHA_WIDGET_ID !== undefined) {
+            try { grecaptcha.reset(window.RECAPTCHA_WIDGET_ID); } catch (_) {}
+          }
+          if (sent) {
+            // Keep successful confirmation visible until the visitor starts a new request.
+            quoteForm.addEventListener("input", () => {
+              btn.disabled = false;
+              btn.classList.remove("sent");
+              btn.style.background = "";
+              btn.innerHTML = originalHtml;
+              if (status) status.textContent = "";
+            }, {once: true});
+          }
         }
       });
     }
@@ -177,28 +168,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // reCAPTCHA Invisible v2 — render + callback wiring
   window.onRecaptchaApiLoad = function () {
-    const container = document.getElementById("recaptchaContainer");
-    if (!container || !window.grecaptcha) return;
-
-    if (window.RECAPTCHA_WIDGET_ID !== undefined) return;
-
-    window.RECAPTCHA_WIDGET_ID = grecaptcha.render("recaptchaContainer", {
-      sitekey: "6Lel5bQrAAAAAMGh1WhrRVG2pEQE1twUsfFdb_pF",
-      size: "invisible",
-      badge: "inline",
-      callback: function (token) {
-        if (window.__recaptchaResolve) {
-          window.__recaptchaResolve(token);
-          window.__recaptchaResolve = null;
-        }
-      },
-      "error-callback": function () {
-        if (window.__recaptchaReject) {
-          window.__recaptchaReject(new Error("reCAPTCHA failed to verify"));
-          window.__recaptchaReject = null;
-        }
-      },
-    });
+    try {
+      const container = document.getElementById("recaptchaContainer");
+      if (!container || !window.grecaptcha) throw new Error("Verification unavailable");
+      if (window.RECAPTCHA_WIDGET_ID === undefined) {
+        window.RECAPTCHA_WIDGET_ID = grecaptcha.render("recaptchaContainer", {
+          sitekey: "6Lel5bQrAAAAAMGh1WhrRVG2pEQE1twUsfFdb_pF",
+          size: "invisible",
+          badge: "inline",
+          callback: token => window.__recaptchaResolve?.(token),
+          "error-callback": () => window.__recaptchaReject?.(new Error("Verification failed")),
+          "expired-callback": () => window.__recaptchaReject?.(new Error("Verification expired"))
+        });
+      }
+      captchaReadyResolve?.();
+    } catch (err) { captchaReadyReject?.(err); }
   };
 
   // LOADER
