@@ -136,7 +136,19 @@ document.addEventListener("DOMContentLoaded", () => {
           btn.classList.add("sent");
           btn.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i> Request sent!';
           btn.style.background = "linear-gradient(135deg,#1a7a45,#22a05a)";
-          if (status) status.textContent = "Thank you! Your quote request was sent. We will follow up during business hours.";
+          if (status) {
+            status.textContent = "Thank you! Your quote request was sent. We will follow up during business hours.";
+            // Only the trusted CRM host may supply the next step.
+            try {
+              const next=new URL(result.confirmationUrl);
+              if(next.origin==="https://app.drxcleaning.com" && next.pathname==="/api/webhooks/drx-hunter" && next.searchParams.has("intake")){
+                status.textContent = "Thank you! Your request was registered. Continue to view your quote and choose an appointment, or our team will follow up. ";
+                const link=document.createElement("a");
+                link.href=next.href;link.textContent="Continue to your quote";link.style.textDecoration="underline";link.rel="noreferrer";
+                status.append(link);
+              }
+            } catch {}
+          }
           quoteForm.reset();
           // Count only confirmed form submissions, not the mere click on Submit.
           track("generate_lead", {lead_source: "website_quote"});
