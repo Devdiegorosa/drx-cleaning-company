@@ -461,8 +461,12 @@
                     </div>
 
                     <div class="col-12">
-                      <label class="form-label" for="quote-message">Message / Details</label>
-                      <p class="form-text">Use code DRX10 for 10% off an eligible first cleaning. Include the code in your message; the final discount is confirmed in your quote.</p>
+                    <label class="form-label" for="quote-promo-code">Promo code (optional)</label>
+                    <input type="text" name="promoCode" id="quote-promo-code" class="form-control" maxlength="32" pattern="DRX10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="quote-promo-terms">
+                    <p class="form-text" id="quote-promo-terms">Use DRX10 for 10% off an eligible first cleaning on orders of $149 or more before discount. Maximum $30 off. Not valid with other offers or bundles. Minimum service charges apply. Eligibility is confirmed in your quote.</p>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="quote-message">Message / Details</label>
                       <textarea name="message" class="form-control" rows="4" placeholder="Tell us about your space, square footage, stain type, preferred date…" id="quote-message"></textarea>
                     </div>
 

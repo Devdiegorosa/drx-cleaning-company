@@ -95,6 +95,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const btn = document.getElementById("submitBtn");
         const status = document.getElementById("quoteStatus");
         if (!btn || btn.disabled) return;
+        const promoInput = quoteForm.elements.namedItem("promoCode");
+        if (promoInput) promoInput.value = promoInput.value.trim().toUpperCase();
         if (!quoteForm.checkValidity()) {
           quoteForm.reportValidity();
           return;
