@@ -1,6 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   /* DRX Cleaning Company — Safe front-end interactions + backend quote form */
 
+  const liveOrigin = ["https://www.drxcleaning.com", "https://drxcleaning.com"].includes(window.location.origin);
+
   // Load reCAPTCHA lazily; wait for the widget before attempting a request.
   let captchaLoadPromise;
   let captchaReadyResolve;
@@ -34,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function track(name, params = {}) {
     // Never send names, phone numbers, emails, messages or consent records.
-    if (typeof window.gtag === "function") window.gtag("event", name, params);
+    if (liveOrigin && typeof window.gtag === "function") window.gtag("event", name, params);
   }
   document.addEventListener("click", (event) => {
     const a = event.target.closest("a[href]");
@@ -88,12 +90,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const quoteForm = document.getElementById("quoteForm");
 
     if (quoteForm) {
-      quoteForm.addEventListener("focusin", () => loadRecaptcha().catch(() => {}), {once: true});
+      if (liveOrigin) quoteForm.addEventListener("focusin", () => loadRecaptcha().catch(() => {}), {once: true});
 
       quoteForm.addEventListener("submit", async function (event) {
         event.preventDefault();
         const btn = document.getElementById("submitBtn");
         const status = document.getElementById("quoteStatus");
+        if (!liveOrigin) {
+          if (status) status.textContent = "Preview only. Quote requests are disabled to protect live customer records.";
+          return;
+        }
         if (!btn || btn.disabled) return;
         const promoInput = quoteForm.elements.namedItem("promoCode");
         if (promoInput) promoInput.value = promoInput.value.trim().toUpperCase();

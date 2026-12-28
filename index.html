@@ -4,14 +4,17 @@
     <meta charset="UTF-8">
     <link rel="preload" as="image" href="imagens/carpet-af.webp" fetchpriority="high">
     <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-495678559"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      if (["https://www.drxcleaning.com", "https://drxcleaning.com"].includes(window.location.origin)) {
+        var analytics = document.createElement("script");
+        analytics.async = true;
+        analytics.src = "https://www.googletagmanager.com/gtag/js?id=G-495678559";
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", "G-495678559");
+        document.head.appendChild(analytics);
       }
-      gtag("js", new Date());
-      gtag("config", "G-495678559");
     </script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1171,6 +1174,6 @@
     <!-- Bootstrap 5 JS Bundle -->
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- JS -->
-    <script defer src="script.js?v=20261224"></script>
+    <script defer src="script.js?v=20261228-preview-lock"></script>
   </body>
 </html>
