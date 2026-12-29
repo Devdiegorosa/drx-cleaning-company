@@ -1161,6 +1161,7 @@ footer .footer-copy { color:#b5c6d7; }
 .premium-page-hero .hero-team-pair img {object-position:center 25%;}
 .premium-page-hero .hero-photo-stage {position:absolute;top:12px;left:12px;background:var(--drx-navy);color:white;padding:4px 10px;border-radius:5px;font-size:.75rem;font-weight:700;}
 @media(min-width:992px){
+  .premium-page-hero .page-hero-title {font-size:clamp(2.9rem,4.5vw,4.3rem);}
   .premium-page-hero .hero-sub {justify-content:flex-start;margin-left:0;text-align:left;max-width:30rem;}
   .premium-page-hero .hero-btns {justify-content:flex-start;}
   .premium-page-hero .hero-trust {justify-content:flex-start;gap:.6rem;}
