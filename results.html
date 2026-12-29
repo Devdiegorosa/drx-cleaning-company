@@ -263,16 +263,8 @@
     <!-- ============================================================
        HERO
   ============================================================ -->
-    <header id="results-hero" role="banner">
-      <video class="hero-video" poster="imagens/carpet-af.webp" autoplay muted loop playsinline>
-        <!-- Mobile: up to 767px -->
-        <source media="(max-width: 767px)" src="videos/cleaning-hero-mobile.webm" type="video/webm"></source>
-        <!-- Tablet: 768px to 992px -->
-        <source media="(max-width: 992px)" src="videos/cleaning-hero-tablet.webm" type="video/webm"></source>
-        <!-- Desktop: 993px and above -->
-        <source src="videos/cleaning-hero.webm" type="video/webm"></source>
-        <source src="videos/cleaning-hero.mp4" type="video/mp4"></source>
-      </video>
+    <header id="results-hero" role="banner" class="premium-page-hero">
+      <video class="hero-video" poster="imagens/carpet-af.webp" preload="none" muted loop playsinline aria-hidden="true"></video>
       <div class="container">
         <!-- Breadcrumb SEO -->
         <nav aria-label="Breadcrumb" class="drx-breadcrumb">
@@ -288,11 +280,11 @@
             <div class="hero-eyebrow">
               <i class="bi bi-camera-fill"></i> Real Work · Real Orlando Homes
             </div>
-            <h1 class="page-hero-title mb-3">
+            <h1 class="page-hero-title">
               Real Results <span class="accent">From Real</span><br>
               Orlando Homes
             </h1>
-            <p class="hero-sub mb-4" style="padding: 0; justify-content: flex-start; max-width: 480px">
+            <p class="hero-sub">
               Every before and after below is real work done by our team. Drag
               the slider to see the transformation — and see why Orlando
               homeowners choose DRX for carpet, sofa and mattress cleaning.
@@ -305,7 +297,7 @@
                 <i class="bi bi-telephone-fill"></i> (321) 315-8595
               </a>
             </div>
-            <div class="hero-trust mt-4">
+            <div class="hero-trust">
               <div class="trust-pill">
                 <i class="bi bi-camera-fill"></i> Real Photos
               </div>
@@ -322,8 +314,12 @@
           </div>
 
           <!-- Right: stats card -->
-          <div class="col-lg-5 offset-lg-1 d-none d-lg-block hero-visual">
-            <div class="hero-card">
+          <div class="col-lg-6 hero-visual">
+            <div class="hero-photo-frame ">
+              <div class="hero-photo-pair"><div><img src="imagens/carpet-bf.webp" alt="Carpet before cleaning" width="400" height="300" fetchpriority="high"><span class="hero-photo-stage">Before</span></div><div><img src="imagens/carpet-af.webp" alt="Carpet after cleaning" width="400" height="300" fetchpriority="high"><span class="hero-photo-stage">After</span></div></div>
+              <div class="premium-photo-caption"><i class="bi bi-camera-fill" aria-hidden="true"></i><div><strong>Real before &amp; after</strong><small>Carpet cleaning by DRX</small></div></div>
+            </div>
+            <div class="hero-card premium-hero-stats">
               <div class="row g-3 hero-card-stat">
                 <div class="col-4 text-center">
                   <div class="hero-stat-num">Local</div>
@@ -338,6 +334,7 @@
                   <div class="hero-stat-label"><a href="https://www.google.com/maps/place/DRX+Cleaning+Company/data=!4m2!3m1!1s0x0:0xda08e0c484887732" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Current reviews</a></div>
                 </div>
               </div>
+              <div class="premium-hero-services">
               <div class="hero-service-item">
                 <i class="bi bi-check-circle-fill"></i> Carpet Deep Cleaning
                 <div class="hero-service-check ms-auto">
@@ -362,6 +359,7 @@
                 <div class="hero-service-check ms-auto">
                   <i class="bi bi-check"></i>
                 </div>
+              </div>
               </div>
             </div>
           </div>

@@ -284,3 +284,18 @@
   .contact-right { padding: 2.2rem 1.8rem; }
   .social-section { margin-top: 2rem; padding-top: 2rem; }
 }
+/* Match the approved Home quote card; keep contact links and hours. */
+.contact-card {border:1px solid #dfe5eb;border-radius:12px;box-shadow:var(--drx-shadow);}
+.contact-left {background:var(--drx-navy);border-top:3px solid var(--drx-gold);}
+.contact-left .ci-label {color:var(--drx-silver);font-size:.72rem;letter-spacing:.08em;}
+.contact-left .ci-icon {width:42px;height:42px;border-radius:10px;color:var(--drx-gold);background:#d9b85a16;border:1px solid #d9b85a45;}
+.contact-left .contact-info-item:hover .ci-icon {background:#d9b85a28;border-color:#d9b85a80;}
+.contact-left .contact-info-item {margin-bottom:1.6rem;}
+.contact-left .ci-value {font-size:.92rem;}
+.contact-left .social-title,.contact-left .hours-title {color:var(--drx-gold);}
+.contact-right .form-control,.contact-right .form-select {background:#f9fbfc;border:1px solid #d6dfe8;font-size:.9rem;padding:.75rem 1rem;}
+.contact-right .form-label {font-size:.9rem;}
+.contact-right .btn-submit {background:var(--drx-gold);color:var(--drx-deep);box-shadow:none;font-family:var(--drx-font);font-weight:750;font-size:1rem;letter-spacing:0;text-transform:none;border-radius:7px;}
+.contact-right .btn-submit:hover {background:#e4c978;color:var(--drx-deep);box-shadow:0 6px 18px #10223818;}
+.contact-right .btn-submit.sent {background:#1a7a45;color:#fff;}
+@media(max-width:991.98px){.contact-left,.contact-right {padding:2rem 1.6rem;}}

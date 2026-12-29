@@ -1136,30 +1136,55 @@ footer .footer-copy { color:#b5c6d7; }
   footer .footer-col ul li a { font-size:.83rem; }
 }
 
-/* Footer social logos: keep recognizable marks without colored tiles. */
-footer .social-icon-btn {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  line-height: 1;
-  text-decoration: none;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  transition: var(--transition);
+/* Shared premium hero — Home is the visual reference for the main pages. */
+.hero-photo-frame {position:relative;overflow:hidden;border-radius:12px;border:1px solid #ffffff24;box-shadow:0 14px 34px #0004;}
+.hero-photo-frame>img {width:100%;height:clamp(225px,29vw,365px);object-fit:cover;display:block;}
+.premium-photo-caption {position:absolute;bottom:14px;left:14px;right:14px;max-width:310px;background:#fff;color:var(--drx-navy);display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:8px;text-align:left;box-shadow:0 8px 18px #10223820;}
+.premium-photo-caption i {color:var(--drx-gold-ink);font-size:1.5rem;}
+.premium-photo-caption strong,.premium-photo-caption small {display:block;}
+.premium-photo-caption small {font-size:.75rem;color:#627287;margin-top:3px;}
+.premium-hero-stats {margin-top:14px;padding:17px 20px;border-radius:10px;background:#ffffff09;backdrop-filter:none;box-shadow:none;}
+.premium-hero-stats .hero-card-stat {border:0;padding:0;margin:0 0 6px;}
+.premium-hero-stats .hero-stat-num {font-family:var(--drx-font);font-size:1.75rem;font-weight:800;letter-spacing:-.035em;color:var(--drx-gold);}
+.premium-hero-stats .hero-stat-label {font-size:.72rem;letter-spacing:0;line-height:1.4;text-transform:none;color:#c7d3df;}
+.premium-hero-services {display:flex;flex-wrap:wrap;gap:6px 14px;border-top:1px solid #ffffff18;margin-top:12px;padding-top:9px;}
+.premium-hero-services .hero-service-item {border:0;gap:5px;padding:3px 0;font-size:.74rem;color:#ced9e7;}
+.premium-hero-services .hero-service-item i {color:var(--drx-gold);width:auto;}
+.premium-hero-services .hero-service-check {display:none;}
+
+.premium-page-hero .container { position:relative; z-index:1; }
+.premium-page-hero .hero-visual {display:block;}
+.premium-page-hero .drx-breadcrumb {margin-bottom:1rem;}
+.premium-page-hero .hero-photo-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+.premium-page-hero .hero-photo-pair > div {position:relative;min-width:0;}
+.premium-page-hero .hero-photo-pair img {display:block;width:100%;height:clamp(225px,29vw,365px);object-fit:cover;}
+.premium-page-hero .hero-team-pair img {object-position:center 25%;}
+.premium-page-hero .hero-photo-stage {position:absolute;top:12px;left:12px;background:var(--drx-navy);color:white;padding:4px 10px;border-radius:5px;font-size:.75rem;font-weight:700;}
+@media(min-width:992px){
+  .premium-page-hero .hero-sub {justify-content:flex-start;margin-left:0;text-align:left;max-width:30rem;}
+  .premium-page-hero .hero-btns {justify-content:flex-start;}
+  .premium-page-hero .hero-trust {justify-content:flex-start;gap:.6rem;}
+  .premium-page-hero .trust-pill {flex:0 0 auto;justify-content:flex-start;margin:0;}
 }
-footer .si-ig { color: #f5608d; }
-footer .si-fb { color: #589bff; }
-footer .si-wa { color: #25d366; }
-footer .si-ig:hover { color: #ffaabf; }
-footer .si-fb:hover { color: #a8c8ff; }
-footer .si-wa:hover { color: #90f0b4; }
-footer .social-icon-btn:hover {
-  background: transparent;
-  border: 0;
-  transform: translateY(-2px);
+@media(max-width:991.98px){
+  .premium-page-hero .hero-visual {margin-top:0;}
+  .hero-photo-frame>img,.premium-page-hero .hero-photo-pair img {height:clamp(210px,47vw,330px);}
+  .premium-hero-stats {padding:14px;}
+  .premium-hero-services {justify-content:center;}
+  .premium-photo-caption {bottom:10px;left:10px;right:10px;}
+  .premium-page-hero .page-hero-title {font-size:clamp(2.7rem,7.6vw,4.3rem);}
+}
+@media(max-width:575px){
+  .premium-hero-stats .hero-stat-num {font-size:1.45rem;}
+  .premium-hero-stats .hero-stat-label {font-size:.68rem;}
+  .premium-page-hero .hero-btns {gap:.65rem;}
+}
+/* Social marks use the same gold tile as the Home contact icons. */
+:is(footer,.contact-left) .social-icon-btn {
+  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:1.2rem;line-height:1;border-radius:10px;text-decoration:none;
+  color:var(--drx-gold);background:#d9b85a16;border:1px solid #d9b85a45;box-shadow:none;
+}
+:is(footer,.contact-left) .social-icon-btn:hover {
+  color:#f4d989;background:#d9b85a28;border-color:#d9b85a80;transform:translateY(-2px);
 }

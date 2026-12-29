@@ -211,16 +211,8 @@
     <!-- ============================================================
        HERO
   ============================================================ -->
-    <header id="contact-hero" role="banner">
-      <video class="hero-video" poster="imagens/carpet-af.webp" autoplay muted loop playsinline>
-        <!-- Mobile: up to 767px -->
-        <source media="(max-width: 767px)" src="videos/cleaning-hero-mobile.webm" type="video/webm"></source>
-        <!-- Tablet: 768px to 992px -->
-        <source media="(max-width: 992px)" src="videos/cleaning-hero-tablet.webm" type="video/webm"></source>
-        <!-- Desktop: 993px and above -->
-        <source src="videos/cleaning-hero.webm" type="video/webm"></source>
-        <source src="videos/cleaning-hero.mp4" type="video/mp4"></source>
-      </video>
+    <header id="contact-hero" role="banner" class="premium-page-hero">
+      <video class="hero-video" poster="imagens/carpet-af.webp" preload="none" muted loop playsinline aria-hidden="true"></video>
       <div class="container">
         <nav aria-label="Breadcrumb" class="drx-breadcrumb">
           <ol class="breadcrumb mb-0">
@@ -235,12 +227,12 @@
             <div class="hero-eyebrow">
               <i class="bi bi-headset"></i> We Respond During Business Hours
             </div>
-            <h1 class="page-hero-title mb-3">
+            <h1 class="page-hero-title">
               Get in Touch.<br>
               <span class="accent">We're Here</span><br>
               to Help.
             </h1>
-            <p class="hero-sub mb-4" style="padding: 0; justify-content: flex-start; max-width: 460px">
+            <p class="hero-sub">
               Call, text or fill out the form. We'll give you a fast,
               transparent quote — no obligation, no hidden fees.
             </p>
@@ -252,7 +244,7 @@
                 <i class="bi bi-whatsapp"></i> WhatsApp
               </a>
             </div>
-            <div class="hero-trust mt-4">
+            <div class="hero-trust">
               <div class="trust-pill">
                 <i class="bi bi-clock-fill"></i> Request a Quote
               </div>
@@ -269,8 +261,12 @@
           </div>
 
           <!-- Right: stats card -->
-          <div class="col-lg-5 offset-lg-1 d-none d-lg-block hero-visual">
-            <div class="hero-card">
+          <div class="col-lg-6 hero-visual">
+            <div class="hero-photo-frame ">
+              <img src="imagens/carpet-cleaning.webp" alt="Professional carpet extraction in a living room" width="400" height="300" fetchpriority="high">
+              <div class="premium-photo-caption"><i class="bi bi-calendar2-check" aria-hidden="true"></i><div><strong>Get your free quote</strong><small>Serving Orlando &amp; Central Florida</small></div></div>
+            </div>
+            <div class="hero-card premium-hero-stats">
               <div class="row g-3 hero-card-stat">
                 <div class="col-4 text-center">
                   <div class="hero-stat-num">Free</div>
@@ -285,6 +281,7 @@
                   <div class="hero-stat-label"><a href="https://www.google.com/maps/place/DRX+Cleaning+Company/data=!4m2!3m1!1s0x0:0xda08e0c484887732" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Current reviews</a></div>
                 </div>
               </div>
+              <div class="premium-hero-services">
               <div class="hero-service-item">
                 <i class="bi bi-check-circle-fill"></i> Free Quote — No
                 Obligation
@@ -310,6 +307,7 @@
                   <i class="bi bi-check"></i>
                 </div>
               </div>
+              </div>
             </div>
           </div>
         </div>
@@ -334,13 +332,13 @@
             </p>
           </div>
 
-          <div class="contact-card reveal mx-auto" style="max-width: 940px">
+          <div class="contact-card reveal mx-auto" style="max-width: 900px">
             <div class="row g-0">
               <!-- ── Info left ── -->
               <div class="col-lg-5 contact-left">
-                <h3 class="cl-title">Contact Info</h3>
+                <h3 class="cl-title">Contact Information</h3>
                 <p class="cl-sub">
-                  Serving Orlando and Central Florida, Monday–Saturday.
+                  We serve Orlando and surrounding areas, Monday through Saturday, 9 AM to 6 PM.
                 </p>
 
                 <div class="contact-info-item">
@@ -411,48 +409,45 @@
 
               <!-- ── Form right ── -->
               <div class="col-lg-7 contact-right">
-                <h3 class="cr-title">Get a Free Quote</h3>
-                <p class="cr-sub">
-                  We will follow up during business hours.
-                </p>
-
                 <form id="quoteForm" novalidate>
-                  <div class="row g-3">
-                    <div class="col-md-6">
-                      <label class="form-label" for="quote-name">Full Name <span class="text-danger">*</span></label>
-                      <input type="text" name="name" class="form-control" placeholder="Your full name" autocomplete="name" required id="quote-name">
-                    </div>
+                <div class="row g-3">
+                  <!-- Name -->
+                  <div class="col-md-6">
+                    <label class="form-label" for="quote-name">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" name="name" class="form-control" placeholder="Your full name" autocomplete="name" required id="quote-name">
+                  </div>
 
-                    <div class="col-md-6">
-                      <label class="form-label" for="quote-phone">Phone Number <span class="text-danger">*</span></label>
-                      <input type="tel" name="phone" class="form-control" placeholder="(407) 000-0000" autocomplete="tel" required id="quote-phone">
-                    </div>
+                  <!-- Phone -->
+                  <div class="col-md-6">
+                    <label class="form-label" for="quote-phone">Phone Number <span class="text-danger">*</span></label>
+                    <input type="tel" name="phone" class="form-control" placeholder="(407) 000-0000" autocomplete="tel" required id="quote-phone">
+                  </div>
 
-                    <div class="col-12">
-                      <label class="form-label" for="quote-email">Email Address</label>
-                      <input type="email" name="email" class="form-control" placeholder="your@email.com" autocomplete="email" id="quote-email">
-                    </div>
+                  <!-- Email -->
+                  <div class="col-12">
+                    <label class="form-label" for="quote-email">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="your@email.com" autocomplete="email" id="quote-email">
+                  </div>
 
-                    <div class="col-md-6">
-                      <label class="form-label" for="serviceSelect">Service Needed
-                        <span class="text-danger">*</span></label>
-                      <select name="service" id="serviceSelect" class="form-select" required aria-label="Select a service">
-                        <option value="" disabled selected>
-                          Select a service…
-                        </option>
-                        <option>Carpet Cleaning</option>
-                        <option>Stain Removal</option>
-                        <option>Upholstery / Sofa Cleaning</option>
-                        <option>Deep Cleaning</option>
-                        <option>Mattress Sanitization</option>
-                        <option>Commercial Cleaning</option>
-                        <option>Multiple Services</option>
-                      <option>Area Rug Cleaning</option><option>Pet Stain &amp; Odor Removal</option><option>Commercial Carpet Cleaning</option><option>Car Seat Cleaning</option><option>Leather Cleaning</option></select>
-                    </div>
-
-                    <div class="col-md-6">
+                  <!-- Service -->
+                  <div class="col-12">
+                    <label class="form-label" for="serviceSelect">Service Needed <span class="text-danger">*</span></label>
+                    <select name="service" id="serviceSelect" class="form-select" required aria-label="Select a service">
+                      <option value="" disabled selected>
+                        Select a service...
+                      </option>
+                      <option>Carpet Cleaning</option>
+                      <option>Stain Removal</option>
+                      <option>Upholstery / Sofa Cleaning</option>
+                      <option>Deep Cleaning</option>
+                      <option>Mattress Sanitization</option>
+                      <option>Commercial Cleaning</option>
+                      <option>Multiple Services</option>
+                    <option>Area Rug Cleaning</option><option>Pet Stain &amp; Odor Removal</option><option>Commercial Carpet Cleaning</option><option>Car Seat Cleaning</option><option>Leather Cleaning</option></select>
+                  </div>
+                  <div class="col-12">
                       <label class="form-label" for="quote-timing">Preferred Timing</label>
-                      <select name="timing" class="form-select" alt="Select a timing" id="quote-timing">
+                      <select name="timing" class="form-select" id="quote-timing">
                         <option value="" disabled selected>
                           When do you need it?
                         </option>
@@ -464,48 +459,50 @@
                       </select>
                     </div>
 
-                    <div class="col-12">
+
+                  <div class="col-12">
                     <label class="form-label" for="quote-promo-code">Promo code (optional)</label>
                     <input type="text" name="promoCode" id="quote-promo-code" class="form-control" maxlength="32" pattern="DRX10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="quote-promo-terms">
                     <p class="form-text" id="quote-promo-terms">Use DRX10 for 10% off an eligible first cleaning on orders of $149 or more before discount. Maximum $30 off. Not valid with other offers or bundles. Minimum service charges apply. Our team confirms eligibility and your final price before booking. If you receive an automated estimate, please wait for confirmation of the promotional price before accepting.</p>
                   </div>
                   <div class="col-12">
                     <label class="form-label" for="quote-message">Message / Details</label>
-                      <textarea name="message" class="form-control" rows="4" placeholder="Tell us about your space, square footage, stain type, preferred date…" id="quote-message"></textarea>
-                    </div>
+                    <textarea name="message" class="form-control" rows="4" placeholder="Tell us about your space, square footage, type of stains, preferred date..." id="quote-message"></textarea>
+                  </div>
 
-                    <div class="col-12 sms-consent-wrap">
-                      <div class="sms-consent-box">
-                        <div class="form-check align-items-start">
-                          <input class="form-check-input mt-1" type="checkbox" name="smsConsent" id="smsConsentCheck">
-                          <label class="form-check-label sms-consent-label" for="smsConsentCheck">
-                            (Optional) I agree to receive appointment reminders and service-related SMS
-                            messages from DRX Cleaning Company. Message frequency varies.
-                            Message and data rates may apply. Reply STOP to opt out and
-                            HELP for help. View our
-                            <a href="https://www.drxcleaning.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>
-                            and
-                            <a href="https://www.drxcleaning.com/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>.
-                          </label>
-                        </div>
-                        
+                  <!-- Submit -->
+                  <div class="col-12 sms-consent-wrap">
+                    <div class="sms-consent-box">
+                      <div class="form-check align-items-start">
+                        <input class="form-check-input mt-1" type="checkbox" name="smsConsent" id="smsConsentCheck">
+                        <label class="form-check-label sms-consent-label" for="smsConsentCheck">
+                          (Optional) I agree to receive appointment reminders and service-related SMS
+                          messages from DRX Cleaning Company. Message frequency varies.
+                          Message and data rates may apply. Reply STOP to opt out and
+                          HELP for help. View our
+                          <a href="https://www.drxcleaning.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+                          and
+                          <a href="https://www.drxcleaning.com/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>.
+                        </label>
                       </div>
-                    </div>
-                    <div id="recaptchaContainer"></div>
-                    <div class="col-12">
-                      <button type="submit" class="btn-submit" id="submitBtn">
-                        <i class="bi bi-send-fill"></i> Request My Free Quote
-                      </button>
-                    <p id="quoteStatus" class="mt-2" role="status" aria-live="polite"></p></div>
-
-                    <div class="col-12">
-                      <p class="form-note">
-                        <i class="bi bi-shield-lock-fill"></i>
-                        No obligation · We respond during business hours
-                      </p>
+                      
                     </div>
                   </div>
-                </form>
+                  <div id="recaptchaContainer"></div>
+                  <div class="col-12">
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                      <i class="bi bi-send-fill me-2"></i> Request My Free Quote
+                    </button>
+                  <p id="quoteStatus" class="mt-2" role="status" aria-live="polite"></p></div>
+
+                  <div class="col-12">
+                    <p class="text-center mb-0" style="font-size: 0.75rem; color: #9aabba">
+                      <i class="bi bi-shield-check me-1"></i>
+                      No obligation · We respond during business hours
+                    </p>
+                  </div>
+                </div>
+              </form>
               </div>
             </div>
           </div>
