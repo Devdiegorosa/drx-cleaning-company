@@ -125,6 +125,14 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!recaptchaToken) throw new Error("Verification unavailable");
 
           const payload = Object.fromEntries(new FormData(quoteForm).entries());
+          // The current live backend accepts details, but not a separate promo field.
+          // Preserve the request in the existing CRM/email intake pending v2 cutover.
+          const manualPromoReview = payload.promoCode === "DRX10";
+          if (manualPromoReview) {
+            const details = "Promotion requested: DRX10 — manual eligibility and final price review required.\n" + String(payload.message ?? "");
+            if (details.length > 2000) throw new Error("Quote details too long");
+            payload.message = details;
+          }
           payload.page = window.location.origin + window.location.pathname;
           payload.recaptchaToken = recaptchaToken;
           payload.smsConsent = Boolean(smsCheck && smsCheck.checked);
@@ -145,11 +153,13 @@ document.addEventListener("DOMContentLoaded", () => {
           btn.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i> Request sent!';
           btn.style.background = "linear-gradient(135deg,#1a7a45,#22a05a)";
           if (status) {
-            status.textContent = "Thank you! Your quote request was sent. We will follow up during business hours.";
+            status.textContent = manualPromoReview
+              ? "Thank you! DRX10 was requested. Our team will confirm eligibility and final price during business hours. Please wait for confirmation before accepting an automated quote."
+              : "Thank you! Your quote request was sent. We will follow up during business hours.";
             // Only the trusted CRM host may supply the next step.
             try {
               const next=new URL(result.confirmationUrl);
-              if(next.origin==="https://app.drxcleaning.com" && next.pathname==="/api/webhooks/drx-hunter" && next.searchParams.has("intake")){
+              if(!manualPromoReview && next.origin==="https://app.drxcleaning.com" && next.pathname==="/api/webhooks/drx-hunter" && next.searchParams.has("intake")){
                 status.textContent = "Thank you! Your request was registered. Continue to view your quote and choose an appointment, or our team will follow up. ";
                 const link=document.createElement("a");
                 link.href=next.href;link.textContent="Continue to your quote";link.style.textDecoration="underline";link.rel="noreferrer";
