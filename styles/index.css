@@ -550,7 +550,6 @@
 }
 /* DRX Premium — homepage images and service presentation. */
 #hero { overflow:hidden; }
-#hero .hero-video { opacity:.07; }
 #hero .container { position:relative; z-index:1; }
 #hero .hero-visual { display:block; }
 .hero-photo-frame {position:relative;overflow:hidden;border-radius:12px;border:1px solid #ffffff24;box-shadow:0 14px 34px #0004;}

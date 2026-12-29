@@ -1114,3 +1114,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   :is(#hero,#services-hero,#about-hero,#results-hero,.page-hero,#contact-hero) {padding:7rem 0 2.8rem;}
   .section-py {padding:3.3rem 0;}
 }
+
+
+/* Shared brand lockup and premium footer — preserve the original logo dimensions. */
+#mainNav .navbar-brand, footer .footer-brand { flex-shrink: 0; }
+#mainNav .navbar-brand img, footer .footer-brand img { flex: 0 0 50px; width:50px; height:55px; object-fit:contain; }
+.premium-wordmark { white-space:nowrap; }
+.premium-wordmark small { letter-spacing:.19em; }
+footer { background:var(--drx-navy); border-top:3px solid var(--drx-gold); }
+footer .footer-brand { width:fit-content; color:var(--drx-white); }
+footer .premium-wordmark strong, footer .premium-wordmark strong span { color:var(--drx-white); }
+footer .premium-wordmark small { color:var(--drx-gold); }
+footer .footer-col > p.fw-bold, footer .social > p.fw-bold { color:var(--drx-gold) !important; font-family:var(--drx-font); }
+footer .footer-col ul li a { line-height:1.6; font-size:.88rem; color:#c7d3df; overflow-wrap:anywhere; }
+footer .footer-col ul li a:hover { color:var(--drx-gold); }
+footer .footer-divider { border-color:#ffffff26 !important; }
+footer .footer-copy { color:#b5c6d7; }
+@media(max-width:575.98px){
+  .premium-wordmark strong { font-size:.94rem; }
+  .premium-wordmark strong span { font-size:.77rem; }
+  footer .footer-col ul li a { font-size:.83rem; }
+}

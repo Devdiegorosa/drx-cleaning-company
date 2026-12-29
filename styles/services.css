@@ -443,3 +443,22 @@
 }
 
 /* Responsivo específico da página Services fica abaixo, se necessário. */
+
+
+/* Pricing cards use the shared DRX premium typography and CTA palette. */
+#pricing .price-card { display:flex; flex-direction:column; padding:2rem 1.6rem; border-radius:var(--drx-radius); }
+#pricing .price-card.featured { border:2px solid var(--drx-gold); }
+#pricing .price-card.featured::before { content:none; }
+#pricing .price-name,#pricing .price-tag,#pricing .btn-price { font-family:var(--drx-font); letter-spacing:-.025em; }
+#pricing .price-tag { font-size:2.8rem; }
+#pricing .price-tag-custom { font-size:1.65rem; }
+#pricing .price-desc { min-height:2.6em; font-size:.9rem; }
+#pricing .price-from { color:#526477; letter-spacing:.02em; text-transform:none; font-size:.84rem; min-height:2.5em; }
+#pricing .featured .price-from,#pricing .featured .price-desc { color:#d4deeb; }
+#pricing .price-list { flex:1; }
+#pricing .price-list li { font-size:.87rem; line-height:1.45; }
+#pricing .btn-price { margin-top:auto; border-radius:7px; text-transform:none; letter-spacing:0; }
+#pricing .btn-price-solid { color:var(--drx-deep); background:var(--drx-gold); box-shadow:none; border:1.5px solid var(--drx-gold); }
+#pricing .btn-price-solid:hover { background:#e4c978; border-color:#e4c978; }
+#pricing .btn-price-outline { border-color:var(--drx-blue); }
+#pricing .pricing-terms { color:#526477; font-size:.85rem; }
