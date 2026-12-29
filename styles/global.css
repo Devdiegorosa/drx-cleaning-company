@@ -1064,7 +1064,16 @@ h1,h2,h3,h4,h5,h6 { letter-spacing: -.035em; }
 #mainNav .nav-link:hover, #mainNav .nav-link.active { color: var(--drx-gold-ink); }
 #mainNav .navbar-toggler .text-white { color: var(--drx-navy) !important; }
 #mainNav .navbar-nav { margin-bottom: 0; }
-.premium-wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+/* Use the footer wordmark typography in both brand lockups; colors stay contextual. */
+.premium-wordmark {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--drx-font);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.1;
+}
 .premium-wordmark strong { font-size: 1.07rem; font-weight: 800; letter-spacing: .04em; }
 .premium-wordmark strong span { font-weight: 600; font-size: .87rem; }
 .premium-wordmark small { font-size: .55rem; font-weight: 700; letter-spacing: .13em; color:#627287; margin-top: 4px; }
