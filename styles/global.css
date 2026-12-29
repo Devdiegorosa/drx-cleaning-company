@@ -1189,3 +1189,38 @@ footer .footer-copy { color:#b5c6d7; }
 :is(footer,.contact-left) .social-icon-btn:hover {
   color:#f4d989;background:#d9b85a28;border-color:#d9b85a80;transform:translateY(-2px);
 }
+
+/* Customer reviews on light sections: consistent Home / About / Results buttons. */
+:is(#testimonials,#reviews) .btn-review-drx,
+:is(#testimonials,#reviews) .btn-review-drx:visited {
+  color:#1d4ed8;
+  border:1.5px solid #1d4ed8;
+  background:transparent;
+}
+:is(#testimonials,#reviews) .btn-review-drx:hover,
+:is(#testimonials,#reviews) .btn-review-drx:active {
+  color:#fff;
+  border-color:#1d4ed8;
+  background:#1d4ed8;
+}
+:is(#testimonials,#reviews) .btn-review-drx:focus-visible {
+  outline:2px solid #1d4ed8;
+  outline-offset:4px;
+}
+/* Home quote card: match the Contact page's Follow Us block. */
+#contact .contact-left {display:flex;flex-direction:column;}
+#contact .contact-left .social-section {
+  margin-top:auto;
+  padding-top:2rem;
+  position:relative;
+  z-index:1;
+}
+#contact .contact-left .social-title {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--drx-gold);
+  margin-bottom:.9rem;
+}
