@@ -589,3 +589,21 @@
 #hero,#contact,#services,#results {scroll-margin-top:90px;}
 @media(max-width:991.98px){#hero .hero-visual {margin-top:0;}.hero-photo-frame>img {height:clamp(210px,47vw,330px)}.premium-hero-stats {padding:14px}.premium-hero-services{justify-content:center}.premium-photo-caption{bottom:10px;left:10px;right:10px}#hero .hero-title{font-size:clamp(2.7rem,7.6vw,4.3rem)}.premium-service-image{height:170px}}
 @media(max-width:575px){.premium-wordmark strong{font-size:.94rem}.premium-wordmark strong span{font-size:.77rem}.premium-hero-stats .hero-stat-num{font-size:1.45rem}.premium-hero-stats .hero-stat-label{font-size:.68rem}#hero .hero-btns {gap:.65rem}.premium-service-image{height:160px}}
+
+/* Home Google Reviews: outline on a light background, not the dark-hero style. */
+#testimonials .btn-review-drx,
+#testimonials .btn-review-drx:visited {
+  color: #1d4ed8;
+  border: 1.5px solid #1d4ed8;
+  background: transparent;
+}
+#testimonials .btn-review-drx:hover,
+#testimonials .btn-review-drx:active {
+  color: #fff;
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+}
+#testimonials .btn-review-drx:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 4px;
+}
