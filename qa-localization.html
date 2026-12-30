@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>DRX — Preview localization QA only</title>
+<style>body{font:15px system-ui;margin:16px}button{padding:10px}#output{white-space:pre-wrap;font:12px monospace}iframe{display:block;border:1px solid #888;height:740px;max-width:none}#progress{position:sticky;top:0;background:white;padding:12px;z-index:2}</style>
+<h1>DRX preview — localization QA</h1><p>Preview only. Tests the user interface at desktop and mobile CSS viewport widths; no live submissions or CRM requests.</p>
+<button id="run">Run 28 pages × 2 viewport widths × 3 languages</button>
+<div id="progress" role="status">Ready</div><pre id="output"></pre><div id="frames"></div>
+<script>
+const pages=["404", "about", "area-rug-cleaning", "carpet-cleaning-altamonte-springs-fl", "carpet-cleaning-apopka-fl", "carpet-cleaning-celebration-fl", "carpet-cleaning-clermont-fl", "carpet-cleaning-dr-phillips-fl", "carpet-cleaning-kissimmee-fl", "carpet-cleaning-lake-nona-fl", "carpet-cleaning-orlando-fl", "carpet-cleaning-oviedo-fl", "carpet-cleaning-sanford-fl", "carpet-cleaning-windermere-fl", "carpet-cleaning-winter-park-fl", "carpet-cleaning", "commercial-carpet-cleaning", "contact", "deep-cleaning", "index", "mattress-cleaning", "pet-odor-stain-removal", "privacy", "results", "services", "stain-removal", "terms", "upholstery-cleaning"];
+const widths=[1280,390];
+const languages=["pt-BR","es","en-US"];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const norm=s=>s.trim().replace(/\s+/g," ");
+const wait=async(test,ms=12000)=>{let end=Date.now()+ms;while(Date.now()<end){if(test())return;await sleep(40)}throw Error("timeout")};
+const result=[];
+const output=document.querySelector("#output"),progress=document.querySelector("#progress");
+function line(s){output.textContent+=s+"\n";}
+function metrics(doc){
+ const win=doc.defaultView, q=s=>doc.querySelector(s);
+ const buttons=[...doc.querySelectorAll("a[class*='btn'],button:not(.navbar-toggler),.filter-btn,.area-city-pill")].filter(x=>!x.closest(".drx-language-picker"));
+ return {lang:doc.documentElement.lang,width:doc.documentElement.clientWidth,scroll:doc.documentElement.scrollWidth,title:doc.title,heading:norm(q("h1")?.innerText||""),nav:[...doc.querySelectorAll("#navMenu .nav-link")].map(x=>norm(x.innerText)),options:[...doc.querySelectorAll("#quoteForm select option")].map(x=>x.value),links:[...doc.querySelectorAll("a[href]")].map(x=>x.getAttribute("href")),style:buttons.map(x=>{const c=win.getComputedStyle(x);return [c.color,c.backgroundColor,c.borderColor,c.borderRadius,c.fontWeight].join("|")})};
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+async function one(page,width){
+ localStorage.setItem("drx.website.language","en-US");
+ const frame=document.createElement("iframe");frame.width=width;
+ document.querySelector("#frames").replaceChildren(frame);
+ const route=page==="index"?"/":page+".html";
+ frame.src=route;
+ await wait(()=>{const d=frame.contentDocument;return d?.readyState==="complete"&&d.querySelector("#drx-language")});
+ const doc=frame.contentDocument,w=frame.contentWindow,select=doc.querySelector("#drx-language");
+ await wait(()=>select.value==="en-US");
+ if(width===390){
+  const toggle=doc.querySelector(".navbar-toggler");
+  if(!toggle||w.getComputedStyle(toggle).display==="none")throw Error("mobile nav toggle not visible");
+  toggle.click();
+  await wait(()=>doc.querySelector("#navMenu").classList.contains("show"));
+  if(select.getBoundingClientRect().width<40 || select.getBoundingClientRect().height<40)throw Error("mobile selector target too small");
+ }
+ const base=metrics(doc), errors=[],details=[];
+ for(const lang of languages){
+  select.value=lang;select.dispatchEvent(new w.Event("change",{bubbles:true}));
+  await wait(()=>doc.documentElement.lang===lang);
+  const m=metrics(doc);
+  if(!same(m.options,base.options))errors.push(lang+" changed form option values");
+  if(!same(m.links,base.links))errors.push(lang+" changed links");
+  if(!same(m.style,base.style))errors.push(lang+" changed button styling");
+  if(lang!=="en-US"&&(m.heading===base.heading||m.title===base.title||m.nav[0]===base.nav[0]))errors.push(lang+" missing primary translation");
+  if(lang==="en-US"&&(m.heading!==base.heading||m.title!==base.title||!same(m.nav,base.nav)))errors.push("English not restored");
+  if(m.scroll>Math.max(m.width+2,base.scroll+2))errors.push(lang+" introduced horizontal overflow "+m.scroll+" > "+m.width);
+  details.push(lang+":"+m.heading+" ["+m.width+"/"+m.scroll+"]");
+ }
+ if(base.scroll>base.width+2)errors.push("existing English overflow "+base.scroll+" > "+base.width);
+ return {page,width,errors,details};
+}
+document.querySelector("#run").addEventListener("click",async()=>{
+ document.querySelector("#run").disabled=true;
+ for(const width of widths)for(const page of pages){
+  progress.textContent="Testing "+page+" at "+width+"px ("+(result.length+1)+"/"+(pages.length*widths.length)+")";
+  try{const r=await one(page,width);result.push(r);line((r.errors.length?"FAIL":"PASS")+" "+page+" "+width+"px "+r.details.join(" | ")+(r.errors.length?" — "+r.errors.join("; "):""))}
+  catch(e){result.push({page,width,errors:[String(e)]});line("FAIL "+page+" "+width+"px "+e)}
+ }
+ const failures=result.filter(r=>r.errors.length);progress.textContent="COMPLETE — "+(result.length-failures.length)+"/"+result.length+" page/viewport checks passed, "+failures.length+" flagged.";
+ line("Finished. "+JSON.stringify(failures));document.querySelector("#run").disabled=false;
+});
+</script></html>
