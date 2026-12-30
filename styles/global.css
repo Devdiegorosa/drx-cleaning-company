@@ -1276,11 +1276,11 @@ body #quoteForm #submitBtn:hover {background:#e4c978;color:var(--drx-deep);box-s
 body #quoteForm #submitBtn:focus-visible {outline:2px solid var(--drx-navy);outline-offset:3px;}
 body #quoteForm #submitBtn.sent {background:#1a7a45;color:#fff;}
 
-/* Language selector — lightweight prototype in the preview branch only. */
-#mainNav .drx-language-picker {display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-left:.6rem;max-width:100%;}
-#drx-language {min-height:44px;border:1.5px solid #102238;border-radius:7px;padding:.5rem .65rem;background:#fff;color:#102238;font:650 .85rem var(--drx-font);max-width:100%;cursor:pointer;}
+/* Language selector only: existing CTA/button rules remain unchanged. */
+#mainNav .drx-language-picker {display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:4px;margin-left:.6rem;max-width:100%;}
+#drx-language {min-height:44px;border:1.5px solid #102238;border-radius:7px;padding:.5rem .35rem;background:#fff;color:#102238;font:600 .8rem var(--drx-font);width:125px;max-width:100%;cursor:pointer;}
 #drx-language:focus-visible {outline:2px solid #102238;outline-offset:3px;}
-.drx-language-status {font:500 .72rem/1.3 var(--drx-font);color:#445367;max-width:150px;}
+.drx-language-status {font:500 .72rem/1.3 var(--drx-font);color:#445367;max-width:125px;}
 .drx-language-status:empty {display:none;}
 @media(max-width:991.98px) {#mainNav .drx-language-picker {margin:.6rem 0 0;}#drx-language {width:100%;max-width:250px;}.drx-language-status {max-width:100%;}}
-@media(min-width:992px) and (max-width:1199.98px) {#mainNav .nav-link {padding:.55rem .4rem;}#mainNav .navbar-brand {margin-left:0!important;margin-right:0!important;}#mainNav .btn-quote-nav {font-size:.8rem;padding:.65rem .55rem;}}
+@media(min-width:992px) {#mainNav #navMenu {flex-wrap:wrap;justify-content:flex-end;row-gap:.4rem;}}

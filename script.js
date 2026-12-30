@@ -259,14 +259,16 @@ document.addEventListener("DOMContentLoaded", () => {
     heroVideo.play().catch(() => {});
   });
 });
-/* DRX language pilot — preview only until all page copy and legal text are reviewed.
- * No translator widget, external API, or form submission changes. */
+/* DRX multilingual interface: no external translation services, no CRM changes. */
 (() => {
   const start = () => {
     const nav = document.querySelector("#navMenu");
     if (!nav || document.getElementById("drx-language")) return;
     const choices = {"en-US":"English (US)","pt-BR":"Português (BR)","es":"Español"};
     const storageKey = "drx.website.language";
+    const normalise = value => value.trim().replace(/\s+/g," ");
+    const excluded = "script,style,noscript,svg,textarea,input,[contenteditable],.premium-wordmark,.drx-language-picker";
+    const dynamic = "#quoteStatus,#submitBtn";
     const wrapper = document.createElement("div");
     wrapper.className = "drx-language-picker";
     const select = document.createElement("select");
@@ -282,69 +284,116 @@ document.addEventListener("DOMContentLoaded", () => {
     status.setAttribute("role","status");
     wrapper.append(select,status);
     nav.appendChild(wrapper);
-    const normalise = value => value.trim().replace(/\s+/g," ");
-    const excluded = "script,style,noscript,svg,textarea,input,[contenteditable],.premium-wordmark,#quoteStatus,.drx-language-picker";
+
+    // Use the canonical page identifier (also handles /index.html and /).
+    // The 404 page does not declare a canonical URL.
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const path = canonical ? new URL(canonical.href).pathname : "/404";
+    const page = path.replace(/^\/+|\/+$/g,"").replace(/\.html$/i,"") || "index";
+    const safePage = /^[a-z0-9-]+$/.test(page) ? page : "404";
     const originals = new Map();
-    const attrs = [];
-    const walker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      const parent = node.parentElement;
-      if (!parent || parent.closest(excluded) || !node.data.trim()) continue;
-      // An implicit option value changes when the visible text changes.
-      // Pin original submitted values, preserving all CRM service/timing codes.
-      const option = parent.closest("option");
+    const headings = [];
+    const attributes = [];
+    const title = document.title;
+    const nodes = root => {
+      const result = [];
+      const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const n = walker.currentNode;
+        if (n.data.trim() && n.parentElement && !n.parentElement.closest(excluded)) result.push(n);
+      }
+      return result;
+    };
+    for (const n of nodes(document.body)) {
+      const option = n.parentElement.closest("option");
+      // Keep the existing English option values and form payload contract.
       if (option && !option.hasAttribute("value")) option.value = option.value;
-      originals.set(node,node.data);
+      if (!n.parentElement.closest(dynamic)) originals.set(n,n.data);
+    }
+    for (const h of document.querySelectorAll("h1,h2,h3,h4,h5,h6")) {
+      const children = nodes(h).filter(n => originals.has(n));
+      if (children.length > 1) headings.push([children,"@heading:"+JSON.stringify(children.map(n=>normalise(n.data)))]);
     }
     for (const el of document.querySelectorAll("[placeholder],[aria-label],[title],[alt]")) {
       if (el.closest(".drx-language-picker,script,style,svg,.premium-wordmark")) continue;
-      for (const key of ["placeholder","aria-label","title","alt"]) if(el.hasAttribute(key)) attrs.push([el,key,el.getAttribute(key)]);
+      for (const key of ["placeholder","aria-label","title","alt"]) if (el.hasAttribute(key)) attributes.push([el,key,el.getAttribute(key)]);
     }
-    let current = "en-US", generation = 0;
     const cache = new Map();
-    let remembered;
-    try {remembered = localStorage.getItem(storageKey);} catch {}
+    const dynamicOriginals = new WeakMap();
+    let current = "en-US", currentDict = {}, generation = 0;
+    const has = (d,k) => Object.prototype.hasOwnProperty.call(d,k);
+    const withSpace = (original,translation) => original.match(/^\s*/)[0]+translation+original.match(/\s*$/)[0];
+    const translate = (value,dict) => has(dict,normalise(value)) && typeof dict[normalise(value)] === "string" ? withSpace(value,dict[normalise(value)]) : value;
+    function dynamicOriginal(value) {
+      const key = normalise(value);
+      if (has(currentDict,key)) return value;
+      for (const d of cache.values()) {
+        if (has(d,key)) return value;
+        for (const [english,label] of Object.entries(d)) {
+          if (typeof label === "string" && label === key) return withSpace(value,english);
+        }
+      }
+      return value;
+    }
+    function refreshDynamic() {
+      for (const el of document.querySelectorAll(dynamic)) {
+        for (const n of nodes(el)) {
+          let record = dynamicOriginals.get(n);
+          if (!record || n.data !== record.rendered) record = {original:dynamicOriginal(n.data)};
+          const next = translate(record.original,currentDict);
+          record.rendered = next;
+          dynamicOriginals.set(n,record);
+          if (n.data !== next) n.data = next;
+        }
+      }
+    }
+    // Existing form validation/submission logic is untouched; translate only
+    // the rendered feedback and button labels, never request data.
+    refreshDynamic();
+    if ("MutationObserver" in window) {
+      const observer = new MutationObserver(refreshDynamic);
+      for (const el of document.querySelectorAll(dynamic)) observer.observe(el,{childList:true,characterData:true,subtree:true});
+    }
+
     async function dictionary(language) {
       if (language === "en-US") return {};
       if (!cache.has(language)) {
-        const response = await fetch("/i18n/" + language + ".json",{credentials:"same-origin"});
+        const response = await fetch("/i18n/"+language+"/"+safePage+".json",{credentials:"same-origin"});
         if (!response.ok) throw new Error("Language unavailable");
         cache.set(language,await response.json());
       }
       return cache.get(language);
     }
-    const translate = (text, dict) => {
-      const key = normalise(text);
-      if (!Object.prototype.hasOwnProperty.call(dict,key)) return text;
-      return text.match(/^\s*/)[0] + dict[key] + text.match(/\s*$/)[0];
-    };
     async function apply(language) {
-      if (!Object.prototype.hasOwnProperty.call(choices,language)) language = "en-US";
+      if (!has(choices,language)) language = "en-US";
       const request = ++generation;
       try {
         const dict = await dictionary(language);
         if (request !== generation) return;
-        for (const [node,text] of originals) if (node.isConnected) node.data = translate(text,dict);
-        for (const [el,key,text] of attrs) if(el.isConnected) el.setAttribute(key,translate(text,dict));
-        current = language;
-        select.value = language;
-        select.lang = language;
-        status.textContent = language === "pt-BR" ? "Prévia: parte do conteúdo permanece em inglês." :
-          language === "es" ? "Vista previa: parte del contenido sigue en inglés." : "";
-        status.lang = language;
-        // This draft still has English content; set the whole-document lang only
-        // when the page-by-page translations are complete.
+        for (const [n,value] of originals) if(n.isConnected) n.data=translate(value,dict);
+        for (const [children,key] of headings) {
+          const values = dict[key];
+          if (Array.isArray(values) && values.length===children.length) children.forEach((n,i)=>{if(n.isConnected)n.data=withSpace(originals.get(n),values[i]);});
+        }
+        for (const [el,key,value] of attributes) if (el.isConnected) el.setAttribute(key,translate(value,dict));
+        document.title=translate(title,dict);
+        current=language;
+        currentDict=dict;
+        refreshDynamic();
+        document.documentElement.lang=language;
+        select.value=language;
+        status.textContent="";
         try {localStorage.setItem(storageKey,language);} catch {}
       } catch {
         if (request !== generation) return;
-        select.value = current;
-        status.textContent = "Language unavailable. Please try again.";
-        status.lang = "en-US";
+        select.value=current;
+        status.textContent={ "en-US":"Language unavailable. Try again.", "pt-BR":"Idioma indisponível. Tente novamente.", "es":"Idioma no disponible. Inténtelo de nuevo." }[current];
       }
     }
     select.addEventListener("change",()=>apply(select.value));
-    if(remembered && remembered !== "en-US") apply(remembered);
+    let remembered;
+    try {remembered=localStorage.getItem(storageKey);} catch {}
+    if (remembered && has(choices,remembered)) apply(remembered);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",start,{once:true});
   else start();

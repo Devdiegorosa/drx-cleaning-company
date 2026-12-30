@@ -1,3 +1,1 @@
-# Localization draft — NOT ready for production
-
-1,443 entries per language, translated manually without third-party services. Remaining: 180 unique public-body strings from the service pages, plus translated accessibility attributes, dynamic messages, page-level dictionaries, grammar/markup review and desktop/mobile checks. Keep the current public site button design: the last global action change was reverted at owner's request. Only publish language features after validation. Preserve original option values, URLs, prices, CRM and backend logic. English remains default.
+DRX website translations — en-US is the original static HTML. pt-BR and es are loaded per page only when selected. LocalStorage remembers locale; existing links and submitted form values stay unchanged. No translation API, CRM, or paid service. Browser validation required before production release.
