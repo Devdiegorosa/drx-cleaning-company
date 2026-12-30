@@ -1,0 +1,5 @@
+# DRX localization pilot (not ready for production)
+
+English (US) remains the default. The preview menu loads only the selected same-origin translation dictionary and stores only the language preference locally. No new provider, client data submission, API or CRM changes. Option values remain in their original language for the backend.
+
+The dictionaries contain 180 entries per locale, including common navigation, calls to action, form labels, SMS copy and shared FAQ answers. Some page text, titles, image descriptions, legal language and runtime form messages are still in English. Do not merge this branch into production until every page has been translated and reviewed, including pricing, legal and SMS language; validate mobile menu, keyboard navigation, language persistence, all links, original form values and submit UI states, without sending live requests. The banner in this prototype explicitly identifies partial translation. For production set document lang appropriately after coverage is complete, and version the script for cache invalidation.

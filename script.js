@@ -259,3 +259,93 @@ document.addEventListener("DOMContentLoaded", () => {
     heroVideo.play().catch(() => {});
   });
 });
+/* DRX language pilot — preview only until all page copy and legal text are reviewed.
+ * No translator widget, external API, or form submission changes. */
+(() => {
+  const start = () => {
+    const nav = document.querySelector("#navMenu");
+    if (!nav || document.getElementById("drx-language")) return;
+    const choices = {"en-US":"English (US)","pt-BR":"Português (BR)","es":"Español"};
+    const storageKey = "drx.website.language";
+    const wrapper = document.createElement("div");
+    wrapper.className = "drx-language-picker";
+    const select = document.createElement("select");
+    select.id = "drx-language";
+    select.setAttribute("aria-label","Language / Idioma");
+    for (const [value,label] of Object.entries(choices)) {
+      const option = new Option(label,value);
+      option.lang = value;
+      select.add(option);
+    }
+    const status = document.createElement("small");
+    status.className = "drx-language-status";
+    status.setAttribute("role","status");
+    wrapper.append(select,status);
+    nav.appendChild(wrapper);
+    const normalise = value => value.trim().replace(/\s+/g," ");
+    const excluded = "script,style,noscript,svg,textarea,input,[contenteditable],.premium-wordmark,#quoteStatus,.drx-language-picker";
+    const originals = new Map();
+    const attrs = [];
+    const walker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      if (!parent || parent.closest(excluded) || !node.data.trim()) continue;
+      // An implicit option value changes when the visible text changes.
+      // Pin original submitted values, preserving all CRM service/timing codes.
+      const option = parent.closest("option");
+      if (option && !option.hasAttribute("value")) option.value = option.value;
+      originals.set(node,node.data);
+    }
+    for (const el of document.querySelectorAll("[placeholder],[aria-label],[title],[alt]")) {
+      if (el.closest(".drx-language-picker,script,style,svg,.premium-wordmark")) continue;
+      for (const key of ["placeholder","aria-label","title","alt"]) if(el.hasAttribute(key)) attrs.push([el,key,el.getAttribute(key)]);
+    }
+    let current = "en-US", generation = 0;
+    const cache = new Map();
+    let remembered;
+    try {remembered = localStorage.getItem(storageKey);} catch {}
+    async function dictionary(language) {
+      if (language === "en-US") return {};
+      if (!cache.has(language)) {
+        const response = await fetch("/i18n/" + language + ".json",{credentials:"same-origin"});
+        if (!response.ok) throw new Error("Language unavailable");
+        cache.set(language,await response.json());
+      }
+      return cache.get(language);
+    }
+    const translate = (text, dict) => {
+      const key = normalise(text);
+      if (!Object.prototype.hasOwnProperty.call(dict,key)) return text;
+      return text.match(/^\s*/)[0] + dict[key] + text.match(/\s*$/)[0];
+    };
+    async function apply(language) {
+      if (!Object.prototype.hasOwnProperty.call(choices,language)) language = "en-US";
+      const request = ++generation;
+      try {
+        const dict = await dictionary(language);
+        if (request !== generation) return;
+        for (const [node,text] of originals) if (node.isConnected) node.data = translate(text,dict);
+        for (const [el,key,text] of attrs) if(el.isConnected) el.setAttribute(key,translate(text,dict));
+        current = language;
+        select.value = language;
+        select.lang = language;
+        status.textContent = language === "pt-BR" ? "Prévia: parte do conteúdo permanece em inglês." :
+          language === "es" ? "Vista previa: parte del contenido sigue en inglés." : "";
+        status.lang = language;
+        // This draft still has English content; set the whole-document lang only
+        // when the page-by-page translations are complete.
+        try {localStorage.setItem(storageKey,language);} catch {}
+      } catch {
+        if (request !== generation) return;
+        select.value = current;
+        status.textContent = "Language unavailable. Please try again.";
+        status.lang = "en-US";
+      }
+    }
+    select.addEventListener("change",()=>apply(select.value));
+    if(remembered && remembered !== "en-US") apply(remembered);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",start,{once:true});
+  else start();
+})();
