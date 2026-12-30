@@ -1284,3 +1284,13 @@ body #quoteForm #submitBtn.sent {background:#1a7a45;color:#fff;}
 .drx-language-status:empty {display:none;}
 @media(max-width:991.98px) {#mainNav .drx-language-picker {margin:.6rem 0 0;}#drx-language {width:100%;max-width:250px;}.drx-language-status {max-width:100%;}}
 @media(min-width:992px) {#mainNav #navMenu {flex-wrap:wrap;justify-content:flex-end;row-gap:.4rem;}}
+
+/* Narrow viewport: keep Bootstrap gutters inside the container; let legal
+   list text flow inline instead of forcing each emphasized phrase into a flex item. */
+@media (max-width:575.98px) {
+  .container > .row.g-5 { --bs-gutter-x:1.5rem; }
+  #privacy-content .policy-body,#terms-content .terms-body {overflow-wrap:anywhere;}
+  #privacy-content .policy-section :is(ul,ol) > li,#terms-content .terms-section :is(ul,ol) > li {display:block;position:relative;padding-left:1rem;}
+  #privacy-content .policy-section ol > li,#terms-content .terms-section ol > li {padding-left:1.8rem;}
+  #privacy-content .policy-section :is(ul,ol) > li::before,#terms-content .terms-section :is(ul,ol) > li::before {position:absolute;left:0;top:.3rem;}
+}

@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>DRX — Preview localization QA only</title>
 <style>body{font:15px system-ui;margin:16px}button{padding:10px}#output{white-space:pre-wrap;font:12px monospace}iframe{display:block;border:1px solid #888;height:740px;max-width:none}#progress{position:sticky;top:0;background:white;padding:12px;z-index:2}</style>
 <h1>DRX preview — localization QA</h1><p>Preview only. Tests the user interface at desktop and mobile CSS viewport widths; no live submissions or CRM requests.</p>
-<button id="run">Run 28 pages × 2 viewport widths × 3 languages</button>
+<button id="run">Retest 28 pages × mobile viewport × 3 languages</button>
 <div id="progress" role="status">Ready</div><pre id="output"></pre><div id="frames"></div>
 <script>
 const pages=["404", "about", "area-rug-cleaning", "carpet-cleaning-altamonte-springs-fl", "carpet-cleaning-apopka-fl", "carpet-cleaning-celebration-fl", "carpet-cleaning-clermont-fl", "carpet-cleaning-dr-phillips-fl", "carpet-cleaning-kissimmee-fl", "carpet-cleaning-lake-nona-fl", "carpet-cleaning-orlando-fl", "carpet-cleaning-oviedo-fl", "carpet-cleaning-sanford-fl", "carpet-cleaning-windermere-fl", "carpet-cleaning-winter-park-fl", "carpet-cleaning", "commercial-carpet-cleaning", "contact", "deep-cleaning", "index", "mattress-cleaning", "pet-odor-stain-removal", "privacy", "results", "services", "stain-removal", "terms", "upholstery-cleaning"];
-const widths=[1280,390];
+const widths=[390];
 const languages=["pt-BR","es","en-US"];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const norm=s=>s.trim().replace(/\s+/g," ");
