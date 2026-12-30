@@ -124,21 +124,70 @@
   font-size: 0.75rem;
   flex-shrink: 0;
 }
-.sc-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--drx-blue);
-  text-decoration: none;
-  transition: gap 0.2s;
+/* Shared primary/secondary actions for the What We Offer service cards. */
+.service-card-full {
+  display: flex;
+  flex-direction: column;
 }
-.sc-cta:hover {
-  gap: 0.75rem;
-  color: var(--drx-steel);
+.sc-img-wrap {flex-shrink:0;}
+.sc-body {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.sc-actions {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));
+  gap:.65rem;
+  margin-top:auto;
+}
+.sc-cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  min-height:44px;
+  padding:.7rem .75rem;
+  border:1px solid transparent;
+  border-radius:7px;
+  font-family:var(--drx-font);
+  font-size:.875rem;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:0;
+  text-transform:none;
+  text-align:center;
+  text-decoration:none;
+  transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.sc-cta i {flex-shrink:0;}
+.sc-cta-secondary,.sc-cta-secondary:visited {
+  background:transparent;
+  border-color:var(--drx-navy);
+  color:var(--drx-navy);
+}
+.sc-cta-secondary:is(:hover,:active) {
+  background:var(--drx-navy);
+  color:#fff;
+  border-color:var(--drx-navy);
+}
+.sc-cta-primary,.sc-cta-primary:visited {
+  background:var(--drx-gold);
+  border-color:var(--drx-gold);
+  color:var(--drx-deep);
+}
+.sc-cta-primary:is(:hover,:active) {
+  background:#e4c978;
+  border-color:#e4c978;
+  color:var(--drx-deep);
+  box-shadow:0 6px 18px #10223818;
+}
+.sc-cta:focus-visible {
+  outline:2px solid var(--drx-navy);
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce) {
+  .sc-cta {transition:none;}
 }
 
 /* ── SEÇÃO DE PROCESSO ── */
