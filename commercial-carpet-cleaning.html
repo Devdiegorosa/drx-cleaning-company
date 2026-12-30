@@ -1020,33 +1020,65 @@
             <div class="col-lg-7 svc-contact-right">
               <form id="quoteForm" novalidate>
                 <div class="row g-3">
+                  <!-- Name -->
                   <div class="col-md-6">
-                    <label class="form-label" for="quote-name">Full Name <span class="text-danger">*</span></label><input type="text" name="name" class="form-control" placeholder="Your full name" autocomplete="name" required id="quote-name">
+                    <label class="form-label" for="quote-name">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" name="name" class="form-control" placeholder="Your full name" autocomplete="name" required id="quote-name">
                   </div>
+
+                  <!-- Phone -->
                   <div class="col-md-6">
-                    <label class="form-label" for="quote-phone">Phone Number <span class="text-danger">*</span></label><input type="tel" name="phone" class="form-control" placeholder="(407) 000-0000" autocomplete="tel" required id="quote-phone">
+                    <label class="form-label" for="quote-phone">Phone Number <span class="text-danger">*</span></label>
+                    <input type="tel" name="phone" class="form-control" placeholder="(407) 000-0000" autocomplete="tel" required id="quote-phone">
                   </div>
+
+                  <!-- Email -->
                   <div class="col-12">
-                    <label class="form-label" for="quote-email">Email Address</label><input type="email" name="email" class="form-control" placeholder="your@email.com" autocomplete="email" id="quote-email">
+                    <label class="form-label" for="quote-email">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="your@email.com" autocomplete="email" id="quote-email">
                   </div>
+
+                  <!-- Service -->
                   <div class="col-12">
                     <label class="form-label" for="serviceSelect">Service Needed <span class="text-danger">*</span></label>
                     <select name="service" id="serviceSelect" class="form-select" required aria-label="Select a service">
-                      <option value="" disabled selected>
+                      <option value="" disabled>
                         Select a service...
                       </option>
-                      <option selected>Commercial Cleaning</option>
                       <option>Carpet Cleaning</option>
-                      <option>Upholstery / Sofa Cleaning</option>
-                      <option>Mattress Sanitization</option>
                       <option>Stain Removal</option>
-                      <option>Commercial Cleaning</option>
+                      <option>Upholstery / Sofa Cleaning</option>
+                      <option>Deep Cleaning</option>
+                      <option>Mattress Sanitization</option>
+                      <option selected>Commercial Cleaning</option>
                       <option>Multiple Services</option>
                     <option>Area Rug Cleaning</option><option>Pet Stain &amp; Odor Removal</option><option>Commercial Carpet Cleaning</option><option>Car Seat Cleaning</option><option>Leather Cleaning</option></select>
                   </div>
                   <div class="col-12">
-                    <label class="form-label" for="quote-message">Message / Details</label><textarea name="message" class="form-control" rows="4" placeholder="Tell us about your facility, square footage, type of business, and preferred schedule..." id="quote-message"></textarea>
+                      <label class="form-label" for="quote-timing">Preferred Timing</label>
+                      <select name="timing" class="form-select" id="quote-timing">
+                        <option value="" disabled selected>
+                          When do you need it?
+                        </option>
+                        <option>Today (same-day)</option>
+                        <option>Tomorrow</option>
+                        <option>This week</option>
+                        <option>Next week</option>
+                        <option>Flexible</option>
+                      </select>
+                    </div>
+
+
+                  <div class="col-12">
+                    <label class="form-label" for="quote-promo-code">Promo code (optional)</label>
+                    <input type="text" name="promoCode" id="quote-promo-code" class="form-control" maxlength="32" pattern="DRX10" autocomplete="off" autocapitalize="characters" spellcheck="false">
                   </div>
+                  <div class="col-12">
+                    <label class="form-label" for="quote-message">Message / Details</label>
+                    <textarea name="message" class="form-control" rows="4" placeholder="Tell us about your facility, square footage, type of business, and preferred schedule..." id="quote-message"></textarea>
+                  </div>
+
+                  <!-- Submit -->
                   <div class="col-12 sms-consent-wrap">
                     <div class="sms-consent-box">
                       <div class="form-check align-items-start">
@@ -1066,13 +1098,15 @@
                   </div>
                   <div id="recaptchaContainer"></div>
                   <div class="col-12">
-                    <button type="submit" class="svc-btn-submit" id="submitBtn">
+                    <button type="submit" class="btn-submit" id="submitBtn">
                       <i class="bi bi-send-fill me-2"></i> Request My Free Quote
                     </button>
                   <p id="quoteStatus" class="mt-2" role="status" aria-live="polite"></p></div>
+
                   <div class="col-12">
                     <p class="text-center mb-0" style="font-size: 0.75rem; color: #9aabba">
-                      <i class="bi bi-shield-check me-1"></i> No obligation · We respond during business hours
+                      <i class="bi bi-shield-check me-1"></i>
+                      No obligation · We respond during business hours
                     </p>
                   </div>
                 </div>
@@ -1163,6 +1197,6 @@
       <a href="https://wa.me/13213158595" aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
     </div>
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="script.js?v=20261224"></script>
+        <script src="script.js?v=20261228-preview-lock"></script>
   </body>
 </html>

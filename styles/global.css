@@ -1233,3 +1233,45 @@ footer .footer-copy { color:#b5c6d7; }
   color:var(--drx-gold);
   margin-bottom:.9rem;
 }
+
+/* DRX shared visual system: quote forms, photo labels and city links.
+   Scoped to these components; no change to photos, destinations or quote transport. */
+body :is(.ba-before .ba-label,.svc-ba-before .svc-ba-label,.ba-chip-before) {
+  background:var(--drx-navy);color:#fff;
+}
+body :is(.ba-after .ba-label,.svc-ba-after .svc-ba-label,.ba-chip-after) {
+  background:var(--drx-gold);color:var(--drx-navy);
+}
+body :is(.ba-label,.svc-ba-label,.ba-chip) {
+  font-family:var(--drx-font);font-size:.65rem;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;padding:.35rem .75rem;border-radius:4px;
+}
+/* One interactive anchor for all linked cities. Keep noninteractive location text unchanged. */
+body a.area-city-pill,body a.area-city-pill:visited {
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  background:#f9fbfc;border:1px solid #d6dfe8;border-radius:50px;
+  color:var(--drx-navy);font-family:var(--drx-font);font-size:.82rem;
+  font-weight:650;line-height:1.35;text-decoration:none;
+  padding:.55rem 1rem;min-height:44px;margin:.25rem;
+  transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+body a.area-city-pill i {color:inherit;font-size:.75rem;}
+body a.area-city-pill:is(:hover,:focus-visible,:active) {
+  background:var(--drx-gold);color:var(--drx-deep);border-color:var(--drx-gold);
+}
+body a.area-city-pill:is(:hover,:focus-visible,:active) i {color:inherit;}
+body a.area-city-pill:focus-visible {outline:2px solid var(--drx-navy);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce) {body a.area-city-pill {transition:none;}}
+/* Same premium quote card on city and service pages. */
+body :is(.contact-card,.svc-contact-card) {border:1px solid #dfe5eb;border-radius:12px;box-shadow:var(--drx-shadow);}
+body :is(.contact-left,.svc-contact-left) {background:var(--drx-navy);border-top:3px solid var(--drx-gold);}
+body :is(.contact-left,.svc-contact-left) :is(.ci-label,.svc-ci-label) {color:var(--drx-silver);}
+body :is(.contact-left,.svc-contact-left) :is(.ci-icon,.svc-ci-icon) {color:var(--drx-gold);background:#d9b85a16;border:1px solid #d9b85a45;}
+body #quoteForm :is(.form-control,.form-select) {background-color:#f9fbfc;border:1px solid #d6dfe8;border-radius:8px;font-size:.9rem;padding:.75rem 1rem;color:var(--drx-navy);}
+body #quoteForm :is(.form-control,.form-select):focus {border-color:var(--drx-blue);box-shadow:0 0 0 3px rgba(58,110,168,.12);}
+body #quoteForm .form-label {font-size:.9rem;font-weight:600;color:var(--drx-navy);margin-bottom:.4rem;}
+body #quoteForm #submitBtn {width:100%;background:var(--drx-gold);color:var(--drx-deep);box-shadow:none;border:none;padding:1rem;font-family:var(--drx-font);font-weight:750;font-size:1rem;letter-spacing:0;text-transform:none;border-radius:7px;cursor:pointer;}
+body #quoteForm #submitBtn:hover {background:#e4c978;color:var(--drx-deep);box-shadow:0 6px 18px #10223818;}
+body #quoteForm #submitBtn:focus-visible {outline:2px solid var(--drx-navy);outline-offset:3px;}
+body #quoteForm #submitBtn.sent {background:#1a7a45;color:#fff;}
