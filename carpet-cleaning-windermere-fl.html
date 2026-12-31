@@ -227,6 +227,47 @@
       .btn-submit.sent {color:#fff;}
       .city-actions .btn-outline-drx {color:var(--drx-navy);border-color:rgba(13,27,46,.18);}
       .city-actions .btn-outline-drx:hover {color:var(--drx-navy);border-color:var(--drx-gold);background:rgba(228,201,120,.1);}
+      /* Shared Home visual standards for FAQ and common sections. */
+      .drx-accordion .accordion-item {
+        border: 1px solid rgba(13, 27, 46, 0.08);
+        border-radius: 10px !important;
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+      }
+      .drx-accordion .accordion-button {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--drx-navy);
+        background: #fff;
+        padding: 1.2rem 1.4rem;
+        box-shadow: none !important;
+      }
+      .drx-accordion .accordion-button:not(.collapsed) {
+        color: var(--drx-blue);
+        background: #fff;
+      }
+      .drx-accordion .accordion-button::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%233a6ea8'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+      }
+      .drx-accordion .accordion-body {
+        font-size: 0.9rem;
+        color: #5a6a7e;
+        line-height: 1.8;
+        background: #fff;
+        padding: 0 1.4rem 1.4rem;
+      }
+      .drx-accordion .accordion-button {font-family:var(--drx-font);letter-spacing:-.015em;}
+      .service-card::before {background:var(--drx-gold);}
+      .service-card h5 {font-size:1.15rem;font-weight:750;letter-spacing:-.025em;}
+      .service-card p {font-size:.95rem;color:#627287;}
+      .why-card {min-height:144px;}
+      .why-icon,.ci-icon {color:var(--drx-gold);background:#d9b85a16;border:1px solid #d9b85a45;}
+      .contact-card {border:1px solid #dfe5eb;border-radius:12px;box-shadow:var(--drx-shadow);}
+      .contact-left {background:var(--drx-navy);border-top:3px solid var(--drx-gold);}
+      .contact-left .ci-label {color:var(--drx-silver);}
+      .contact-right .form-control,.contact-right .form-select {background:#f9fbfc;border:1px solid #d6dfe8;}
+      .contact-right .form-label {font-size:.9rem;}
       @media(max-width:767px){ #results .ba-visual {height:245px;} }
     </style>
 
@@ -678,14 +719,14 @@
         <div class="row justify-content-center">
           <div class="col-lg-8">
             <div class="accordion drx-accordion" id="cityFaq">
-              <div class="accordion-item reveal">
+              <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq0">
+                  <button id="cfaq0-button" class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq0" aria-expanded="true" aria-controls="cfaq0">
                     Do you clean carpets in gated communities like Isleworth and
                     Keene's Pointe?
                   </button>
                 </h3>
-                <div id="cfaq0" class="accordion-collapse collapse show" data-bs-parent="#cityFaq">
+                <div id="cfaq0" class="accordion-collapse collapse show" data-bs-parent="#cityFaq" aria-labelledby="cfaq0-button">
                   <div class="accordion-body">
                     Tell us your gated community's access requirements when you
                     request a quote. We can discuss entry instructions and
@@ -693,13 +734,13 @@
                   </div>
                 </div>
               </div>
-              <div class="accordion-item reveal">
+              <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq1">
+                  <button id="cfaq1-button" class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq1" aria-expanded="false" aria-controls="cfaq1">
                     How much does carpet cleaning in Windermere cost?
                   </button>
                 </h3>
-                <div id="cfaq1" class="accordion-collapse collapse" data-bs-parent="#cityFaq">
+                <div id="cfaq1" class="accordion-collapse collapse" data-bs-parent="#cityFaq" aria-labelledby="cfaq1-button">
                   <div class="accordion-body">
                     Pricing depends on the number and size of rooms, carpet
                     condition and any stair or stain treatment needed. Request
@@ -707,13 +748,13 @@
                   </div>
                 </div>
               </div>
-              <div class="accordion-item reveal">
+              <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq2">
+                  <button id="cfaq2-button" class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq2" aria-expanded="false" aria-controls="cfaq2">
                     How long does carpet take to dry after cleaning?
                   </button>
                 </h3>
-                <div id="cfaq2" class="accordion-collapse collapse" data-bs-parent="#cityFaq">
+                <div id="cfaq2" class="accordion-collapse collapse" data-bs-parent="#cityFaq" aria-labelledby="cfaq2-button">
                   <div class="accordion-body">
                     Allow several hours for drying. In Florida's humid weather,
                     carpet may take until the next day to dry depending on
@@ -722,13 +763,13 @@
                   </div>
                 </div>
               </div>
-              <div class="accordion-item reveal">
+              <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq3">
+                  <button id="cfaq3-button" class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq3" aria-expanded="false" aria-controls="cfaq3">
                     Do you serve Summerport and Watermark communities?
                   </button>
                 </h3>
-                <div id="cfaq3" class="accordion-collapse collapse" data-bs-parent="#cityFaq">
+                <div id="cfaq3" class="accordion-collapse collapse" data-bs-parent="#cityFaq" aria-labelledby="cfaq3-button">
                   <div class="accordion-body">
                     We serve Summerport, Watermark and nearby Windermere
                     communities. Share your ZIP code or neighborhood, and we
@@ -736,13 +777,13 @@
                   </div>
                 </div>
               </div>
-              <div class="accordion-item reveal">
+              <div class="accordion-item">
                 <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq4">
+                  <button id="cfaq4-button" class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq4" aria-expanded="false" aria-controls="cfaq4">
                     Can you treat pet stains and odors in carpet?
                   </button>
                 </h3>
-                <div id="cfaq4" class="accordion-collapse collapse" data-bs-parent="#cityFaq">
+                <div id="cfaq4" class="accordion-collapse collapse" data-bs-parent="#cityFaq" aria-labelledby="cfaq4-button">
                   <div class="accordion-body">
                     We offer targeted pet stain and odor treatment. Results
                     depend on the carpet fiber, stain age and whether the
