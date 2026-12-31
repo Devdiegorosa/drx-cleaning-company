@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,800;1,700&amp;family=DM+Sans:wght@400;500;600&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -221,7 +221,12 @@
       #results .ba-info { min-height:95px; }
       #results .ba-card--portrait .carp { container-type:size; }
       #results .ba-card--portrait .carp img { position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(-90deg);object-fit:cover;object-position:center; }
-      .social-icon-btn { width:auto!important;min-width:0!important;height:auto!important;padding:.5rem .75rem!important;white-space:nowrap;font-size:.8rem; }
+      /* Match the standard DRX quote and secondary buttons. */
+      .btn-submit {background:var(--drx-gold);color:var(--drx-deep);box-shadow:none;font-family:var(--drx-font);font-weight:750;font-size:1rem;letter-spacing:0;text-transform:none;border-radius:7px;}
+      .btn-submit:hover {background:#e4c978;color:var(--drx-deep);box-shadow:0 6px 18px #10223818;}
+      .btn-submit.sent {color:#fff;}
+      .city-actions .btn-outline-drx {color:var(--drx-navy);border-color:rgba(13,27,46,.18);}
+      .city-actions .btn-outline-drx:hover {color:var(--drx-navy);border-color:var(--drx-gold);background:rgba(228,201,120,.1);}
       @media(max-width:767px){ #results .ba-visual {height:245px;} }
     </style>
 
@@ -237,19 +242,25 @@
     </div>
     <nav class="navbar navbar-expand-lg fixed-top" id="mainNav" aria-label="Main navigation">
       <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2 mx-2" href="index.html" aria-label="DRX Cleaning Company - Home"><img src="imagens/logo.png" alt="DRX Cleaning Company Logo" width="50" height="55" loading="eager">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2 mx-2" href="index.html" aria-label="DRX Cleaning Company - Home">
+          <img src="imagens/logo.png" alt="DRX Cleaning Company Logo" width="50" height="55" loading="eager">
           <span class="premium-wordmark"><strong>DRX <span>CLEANING</span></strong><small>COMPANY</small></span>
         </a>
+
+        <!-- Mobile toggler -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
           <i class="bi bi-list text-white fs-1"></i>
         </button>
+
+        <!-- Nav links -->
         <div class="collapse navbar-collapse" id="navMenu">
           <ul class="navbar-nav mx-auto gap-1">
             <li class="nav-item">
               <a class="nav-link" href="index.html">Home</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="services.html">Services</a>
+              <a class="nav-link active" href="services.html">Services</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="about.html">About</a>
@@ -303,7 +314,7 @@
               stain treatment. We confirm the price before work begins.
             </p>
             <div class="hero-btns">
-              <a href="#contact" class="btn-primary-drx">Get a Free Quote</a>
+              <a href="#contact" class="btn-primary-drx"><i class="bi bi-calendar2-check"></i> Get a Free Quote</a>
               <a href="tel:3213673340" class="btn-outline-drx"><i class="bi bi-telephone-fill"></i> Call Now</a>
             </div>
             <div class="hero-trust mt-3">
@@ -407,9 +418,9 @@
               </p>
             </div>
             <div class="city-actions mt-3">
-              <a href="#contact" class="btn-primary-drx">Request Windermere
+              <a href="#contact" class="btn-primary-drx"><i class="bi bi-calendar2-check"></i> Request Windermere
                 Quote</a>
-              <a href="https://wa.me/message/5RWG7MGY2PKRD1" target="_blank" rel="noopener" class="btn-outline-city">WhatsApp</a>
+              <a href="https://wa.me/message/5RWG7MGY2PKRD1" target="_blank" rel="noopener" class="btn-outline-drx"><i class="bi bi-whatsapp"></i> WhatsApp</a>
             </div>
           </div>
           <div class="col-lg-6 reveal">
@@ -647,7 +658,7 @@
           <div class="col-md-4 reveal"><article class="ba-card"><div class="ba-visual"><div class="ba-before"><div class="carp"><img src="imagens/drx-carpet-walk-in-closet-before-v1.webp" alt="Walk-in Closet before cleaning" loading="lazy" decoding="async" width="752" height="1000"></div><span class="ba-label">Before</span></div><div class="ba-after"><div class="carp"><img src="imagens/drx-carpet-walk-in-closet-after-v1.webp" alt="Walk-in Closet after cleaning" loading="lazy" decoding="async" width="751" height="1000"></div><span class="ba-label">After</span></div><div class="ba-divider" aria-hidden="true"></div></div><div class="ba-info"><h6>Walk-in Closet</h6><p>Walk-in closet carpet cleaning example</p><div class="ba-tag"><span aria-hidden="true">✓</span> DRX Carpet Cleaning</div></div></article></div>
         </div>
         <div class="text-center mt-4 reveal">
-          <a href="#contact" class="btn-outline-city">Get a Free Quote</a>
+          <a href="#contact" class="btn-primary-drx"><i class="bi bi-calendar2-check"></i> Get a Free Quote</a>
         </div>
       </div>
     </section>
@@ -787,7 +798,7 @@
           </div>
           <div class="col-lg-5 reveal">
             <div class="d-flex gap-3 flex-wrap justify-content-lg-end">
-              <a href="#contact" class="btn-white-drx">Get a Free Quote</a>
+              <a href="#contact" class="btn-white-drx"><i class="bi bi-calendar2-check"></i> Get a Free Quote</a>
               <a href="tel:3213673340" class="btn-ghost-drx"><i class="bi bi-telephone-fill"></i> (321) 367-3340</a>
             </div>
           </div>
@@ -948,7 +959,7 @@
                   <div id="recaptchaContainer"></div>
                   <div class="col-12">
                     <button type="submit" class="btn-submit" id="submitBtn">
-                      Request My Free Quote
+                      <i class="bi bi-send-fill me-2"></i> Request My Free Quote
                     </button>
                   <p id="quoteStatus" class="mt-2" role="status" aria-live="polite"></p></div>
 
@@ -969,19 +980,46 @@
       <div class="container">
         <div class="row g-4">
           <div class="col-lg-4">
-            <a href="index.html" class="footer-brand d-flex align-items-center gap-2 text-decoration-none mb-3"><img src="imagens/logo.png" alt="DRX Cleaning Company" width="50" height="55" class="logoFt ms-2 me-2"><span class="premium-wordmark"><strong>DRX <span>CLEANING</span></strong><small>COMPANY</small></span></a>
-            <p style="color:rgba(255,255,255,0.80)">
+            <a href="index.html" class="footer-brand d-flex align-items-center gap-2 text-decoration-none mb-3">
+              <img src="imagens/logo.png" alt="DRX Cleaning Company" width="50" height="55" class="logoFt ms-2 me-2">
+              <span class="premium-wordmark"><strong>DRX <span>CLEANING</span></strong><small>COMPANY</small></span>
+            </a>
+            <p style="color: rgba(255, 255, 255, 0.8)">
               Professional carpet, upholstery and mattress cleaning for homes and businesses in Orlando and Central Florida.
             </p>
+            <!-- Social icons no footer -->
             <div class="social">
-              <p class="fw-bold mb-2" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55)">Follow Us</p>
+              <p class="fw-bold mb-2" style="
+                  font-size: 0.75rem;
+                  text-transform: uppercase;
+                  letter-spacing: 0.1em;
+                  color: var(--drx-gold);
+                ">
+                Follow Us
+              </p>
               <div class="social-icons">
-                <a href="https://www.instagram.com/drxcleaning" target="_blank" rel="noopener" class="social-icon-btn si-ig" aria-label="DRX on Instagram">Instagram</a><a href="https://www.facebook.com/share/1cLFaiZSrn/" target="_blank" rel="noopener" class="social-icon-btn si-fb" aria-label="DRX on Facebook">Facebook</a><a href="https://wa.me/message/5RWG7MGY2PKRD1" target="_blank" rel="noopener" class="social-icon-btn si-wa" aria-label="DRX on WhatsApp">WhatsApp</a>
+                <a href="https://www.instagram.com/drxcleaning" target="_blank" rel="noopener" class="social-icon-btn si-ig" aria-label="DRX on Instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/share/1cLFaiZSrn/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-icon-btn si-fb" aria-label="DRX on Facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://wa.me/message/5RWG7MGY2PKRD1" target="_blank" rel="noopener" class="social-icon-btn si-wa" aria-label="DRX on WhatsApp">
+                  <i class="bi bi-whatsapp"></i>
+                </a>
               </div>
             </div>
           </div>
+
           <div class="col-6 col-lg-2 offset-lg-1 footer-col">
-            <p class="fw-bold mb-2" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55)">Quick Links</p>
+            <p class="fw-bold mb-2" style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: var(--drx-gold);
+              ">
+              Quick Links
+            </p>
             <ul>
               <li><a href="index.html">Home</a></li>
               <li><a href="services.html">Services</a></li>
@@ -990,42 +1028,72 @@
               <li><a href="contact.html">Contact</a></li>
             </ul>
           </div>
+
           <div class="col-6 col-lg-2 footer-col">
-            <p class="fw-bold mb-2" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55)">Services</p>
+            <p class="fw-bold mb-2" style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: var(--drx-gold);
+              ">
+              Services
+            </p>
             <ul>
-              <li><a href="carpet-cleaning.html">Carpet Cleaning</a></li>
               <li>
-                <a href="upholstery-cleaning.html">Upholstery Cleaning</a>
-              </li>
-              <li><a href="mattress-cleaning.html">Mattress Cleaning</a></li>
-              <li>
-                <a href="pet-odor-stain-removal.html">Pet Odor Removal</a>
+                <a href="carpet-cleaning.html" title="Professional Carpet Cleaning">Carpet Cleaning</a>
               </li>
               <li>
-                <a href="commercial-carpet-cleaning.html">Commercial Cleaning</a>
+                <a href="upholstery-cleaning.html" title="Upholstery &amp; Sofa Cleaning">Upholstery Cleaning</a>
+              </li>
+              <li>
+                <a href="mattress-cleaning.html" title="Mattress Cleaning &amp; Sanitization">Mattress Cleaning</a>
+              </li>
+              <li>
+                <a href="pet-odor-stain-removal.html" title="Pet Odor &amp; Stain Removal">Pet Odor Removal</a>
+              </li>
+              <li>
+                <a href="commercial-carpet-cleaning.html" title="Commercial Carpet Cleaning">Commercial Cleaning</a>
+              </li>
+              <li>
+                <a href="area-rug-cleaning.html" title="Area Rug Cleaning Orlando FL">Area Rug Cleaning</a>
               </li>
             </ul>
           </div>
+
           <div class="col-lg-3 footer-col">
-            <p class="fw-bold mb-2" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55)">Contact</p>
+            <p class="fw-bold mb-2" style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: var(--drx-gold);
+              ">
+              Contact
+            </p>
             <ul>
               <li>
                 <a href="tel:3213673340"><i class="bi bi-telephone-fill me-2"></i>(321) 367-3340</a>
               </li>
               <li>
-                <a href="https://wa.me/message/5RWG7MGY2PKRD1" target="_blank" rel="noopener">WhatsApp Us</a>
+                <a href="https://wa.me/message/5RWG7MGY2PKRD1" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>WhatsApp Us</a>
               </li>
               <li>
-                <a href="mailto:info@drxcleaning.com">info@drxcleaning.com</a><br><br>
+                <a href="mailto:info@drxcleaning.com"><i class="bi bi-envelope-fill me-2"></i>info@drxcleaning.com</a><br><br>
               </li>
             </ul>
-            <p class="fw-bold mb-2" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55)">Legal</p>
+            <p class="fw-bold mb-2 mt-3" style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: var(--drx-gold);
+              ">
+              Legal
+            </p>
             <ul>
               <li>
-                <a href="privacy.html">Privacy Policy</a>
+                <a href="privacy.html"><i class="bi bi-shield-lock me-2"></i>Privacy Policy</a>
               </li>
               <li>
-                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="terms.html"><i class="bi bi-file-text me-2"></i>Terms &amp; Conditions</a>
               </li>
             </ul>
           </div>
